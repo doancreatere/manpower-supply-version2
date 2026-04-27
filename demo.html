@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công ty cổ phần nhân lực  VJM 
+    - Đào tạo & Xuất khẩu lao động</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #0b4abf;
+      --deep: #082247;
+      --green: #00a884;
+      --orange: #ff8a00;
+      --text: #14243a;
+      --muted: #68778a;
+      --soft: #f4f8ff;
+      --white: #ffffff;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1160px, 92%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(8,34,71,.06);
+    }
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      box-shadow: 0 10px 22px rgba(11,74,191,.24);
+    }
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #34465d;
+    }
+    .menu a:hover { color: var(--blue); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--orange), #ffb31a);
+      box-shadow: 0 14px 30px rgba(255,138,0,.26);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: #fff;
+      color: var(--blue);
+      border: 1px solid rgba(11,74,191,.18);
+    }
+
+    .page-hero {
+      min-height: 470px;
+      display: grid;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(8,34,71,.9), rgba(8,34,71,.52)),
+        url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80') center/cover;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero:after {
+      content: "";
+      position: absolute;
+      right: -140px;
+      bottom: -140px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+    }
+    .breadcrumb {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .page-hero h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+    .page-hero p {
+      max-width: 660px;
+      font-size: 18px;
+      color: #e7eef9;
+      margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    section { padding: 84px 0; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin-bottom: 10px;
+    }
+    .section-title { text-align: center; margin-bottom: 46px; }
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+    .section-title p {
+      max-width: 720px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .photo-stack {
+      position: relative;
+      min-height: 430px;
+    }
+    .photo-main,
+    .photo-small {
+      position: absolute;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(8,34,71,.16);
+      border: 8px solid #fff;
+    }
+    .photo-main { left: 0; top: 0; width: 78%; }
+    .photo-main img { height: 360px; object-fit: cover; width: 100%; }
+    .photo-small { right: 0; bottom: 0; width: 54%; }
+    .photo-small img { height: 230px; object-fit: cover; width: 100%; }
+    .intro-content h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.16; margin-bottom: 18px; }
+    .intro-content p { color: var(--muted); margin-bottom: 16px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat {
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--soft);
+    }
+    .stat strong { display: block; color: var(--blue); font-size: 26px; }
+    .stat span { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+    .philosophy {
+      background: linear-gradient(135deg, #f4f8ff, #ecfff9);
+    }
+    .quote-box {
+      max-width: 900px;
+      margin: auto;
+      padding: 46px;
+      border-radius: 34px;
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(8,34,71,.09);
+    }
+    .quote-box h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 16px;
+    }
+    .quote-box h2 span { color: var(--green); }
+    .quote-box p { color: var(--muted); max-width: 760px; margin: auto; }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .program-card {
+      background: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(8,34,71,.08);
+      box-shadow: 0 18px 50px rgba(8,34,71,.08);
+      transition: .25s ease;
+    }
+    .program-card:hover { transform: translateY(-7px); }
+    .program-card img { height: 230px; width: 100%; object-fit: cover; }
+    .program-body { padding: 26px; }
+    .program-body h3 { font-size: 22px; margin-bottom: 10px; }
+    .program-body p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .readmore { color: var(--blue); font-weight: 800; }
+
+    .campus { background: #fbfcff; }
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .facility {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 28px;
+      background: #fff;
+      border: 1px solid rgba(8,34,71,.07);
+      box-shadow: 0 14px 40px rgba(8,34,71,.06);
+    }
+    .facility img {
+      width: 210px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 22px;
+    }
+    .facility h3 { font-size: 20px; margin-bottom: 8px; }
+    .facility p { color: var(--muted); font-size: 14px; }
+
+    .support-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .support-image {
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 26px 70px rgba(8,34,71,.16);
+    }
+    .support-image img { height: 500px; width: 100%; object-fit: cover; }
+    .support-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .support-item {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--soft);
+    }
+    .check {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+    }
+    .support-item b { display: block; margin-bottom: 3px; }
+    .support-item span { color: var(--muted); font-size: 14px; }
+
+    .cta {
+      padding-top: 0;
+    }
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1fr .82fr;
+      gap: 34px;
+      align-items: center;
+      padding: 46px;
+      border-radius: 36px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(8,34,71,.96), rgba(11,74,191,.88)),
+        url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=80') center/cover;
+      overflow: hidden;
+    }
+    .cta-box h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.16; margin-bottom: 12px; }
+    .cta-box p { color: #dbe7ff; }
+    form {
+      padding: 24px;
+      border-radius: 28px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 20px 60px rgba(0,0,0,.22);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      border: 1px solid #dce5f0;
+      font-family: inherit;
+      outline: none;
+      font-size: 14px;
+    }
+    textarea { min-height: 94px; resize: vertical; }
+    form .btn { width: 100%; }
+
+    footer {
+      background: #06162c;
+      color: #b8c7da;
+      padding: 44px 0;
+      font-size: 14px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .menu { display: none; }
+      .intro-grid,
+      .support-wrap,
+      .cta-box { grid-template-columns: 1fr; }
+      .program-grid,
+      .facility-grid { grid-template-columns: 1fr; }
+      .photo-stack { min-height: 390px; }
+    }
+    @media (max-width: 640px) {
+      .nav .btn { display: none; }
+      .page-hero { min-height: 520px; }
+      .stats { grid-template-columns: 1fr; }
+      .facility { grid-template-columns: 1fr; }
+      .facility img { width: 100%; }
+      .program-card img { height: 210px; }
+      .quote-box, .cta-box { padding: 28px; }
+      .hero-actions .btn { width: 100%; }
+      .photo-main, .photo-small { position: relative; width: 100%; inset: auto; margin-bottom: 16px; }
+      .photo-stack { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#"><span class="logo-mark">GW</span> Công ty cổ phần nhân lực  VJM </a>
+      <nav class="menu">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#chuong-trinh">Đào tạo</a>
+        <a href="#tuyen-dung">Tuyển dụng</a>
+        <a href="#truyen-thong">Truyền thông</a>
+        <a href="#tu-van">Liên hệ</a>
+      </nav>
+      <a class="btn btn-primary" href="#tu-van">Đăng ký tư vấn</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">Trang chủ <span>›</span> Đào tạo</div>
+        <h1>Đào tạo người lao động vững nghề, vững ngoại ngữ, vững tương lai</h1>
+        <p>Công ty cổ phần nhân lực VJM đồng hành cùng học viên từ những buổi học đầu tiên đến ngày xuất cảnh và cả quá trình làm việc tại nước ngoài.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tu-van">Nhận lộ trình miễn phí</a>
+          <a class="btn btn-outline" href="#chuong-trinh">Xem chương trình đào tạo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gioi-thieu">
+      <div class="container intro-grid">
+        <div class="photo-stack">
+          <div class="photo-main">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Lớp học đào tạo lao động xuất khẩu">
+          </div>
+          <div class="photo-small">
+            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=80" alt="Học viên học tập">
+          </div>
+        </div>
+        <div class="intro-content">
+          <span class="eyebrow">Trung tâm đào tạo</span>
+          <h2>Nơi chuẩn bị hành trang toàn diện cho người lao động Việt</h2>
+          <p>Chúng tôi xây dựng chương trình đào tạo theo hướng thực tế: ngoại ngữ, tay nghề, tác phong, văn hóa làm việc và kỹ năng thích nghi tại quốc gia tiếp nhận.</p>
+          <p>Mỗi học viên được tư vấn lộ trình phù hợp với năng lực, mục tiêu thu nhập và thị trường mong muốn. Mọi thông tin về chi phí, thời gian, điều kiện tham gia đều được công khai, rõ ràng ngay từ đầu.</p>
+          <div class="stats">
+            <div class="stat"><strong>20+</strong><span>Ngành nghề định hướng</span></div>
+            <div class="stat"><strong>5.000+</strong><span>Học viên đã hỗ trợ</span></div>
+            <div class="stat"><strong>24/24</strong><span>Trung tâm chăm sóc</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="philosophy">
+      <div class="container">
+        <div class="quote-box">
+          <span class="eyebrow">Phương châm đào tạo</span>
+          <h2>“Con người là <span>giá trị cốt lõi</span> của mọi hành trình xuất khẩu lao động”</h2>
+          <p>Chúng tôi không chỉ đào tạo để học viên đủ điều kiện đi làm việc ở nước ngoài, mà còn giúp mỗi người trưởng thành hơn về kỷ luật, tư duy, kỹ năng sống và định hướng nghề nghiệp bền vững.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="chuong-trinh">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Chương trình đào tạo luôn đổi mới</span>
+          <h2>3 nền tảng giúp học viên tự tin hội nhập</h2>
+          <p>Mỗi chương trình được thiết kế để học viên có thể giao tiếp tốt hơn, làm việc chuyên nghiệp hơn và thích nghi nhanh hơn khi sang nước ngoài.</p>
+        </div>
+        <div class="program-grid">
+          <article class="program-card">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="Đào tạo ngoại ngữ">
+            <div class="program-body">
+              <h3>Đào tạo ngoại ngữ</h3>
+              <p>Học từ căn bản đến giao tiếp thực tế theo thị trường Nhật Bản, Hàn Quốc, Đài Loan hoặc châu Âu. Tập trung vào nghe, nói, phỏng vấn và tình huống nơi làm việc.</p>
+              <a href="#tu-van" class="readmore">Xem thêm →</a>
+            </div>
+          </article>
+          <article class="program-card">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="Đào tạo nghề">
+            <div class="program-body">
+              <h3>Đào tạo nghề</h3>
+              <p>Rèn luyện kỹ năng nghề theo đơn hàng: cơ khí, thực phẩm, điều dưỡng, xây dựng, nông nghiệp, điện tử và các nhóm ngành có nhu cầu tuyển dụng cao.</p>
+              <a href="#tu-van" class="readmore">Xem thêm →</a>
+            </div>
+          </article>
+          <article class="program-card">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Đào tạo kỹ năng">
+            <div class="program-body">
+              <h3>Đào tạo kỹ năng</h3>
+              <p>Trang bị tác phong công nghiệp, kỹ năng làm việc nhóm, quản lý thời gian, giao tiếp, xử lý vấn đề và văn hóa ứng xử tại quốc gia tiếp nhận.</p>
+              <a href="#tu-van" class="readmore">Xem thêm →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuyen-dung" class="campus">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Môi trường học tập</span>
+          <h2>Cơ sở vật chất giúp học viên an tâm rèn luyện</h2>
+          <p>Một website về xuất khẩu lao động cần cho người xem thấy doanh nghiệp có năng lực đào tạo thật, môi trường thật và quy trình chăm sóc thật.</p>
+        </div>
+        <div class="facility-grid">
+          <div class="facility">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=700&q=80" alt="Ký túc xá học viên">
+            <div>
+              <h3>Ký túc xá nội trú</h3>
+              <p>Không gian sinh hoạt sạch sẽ, an toàn, phân khu nam nữ rõ ràng, giúp học viên tập trung học tập và rèn luyện nề nếp.</p>
+            </div>
+          </div>
+          <div class="facility">
+            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=700&q=80" alt="Phòng học hiện đại">
+            <div>
+              <h3>Phòng học hiện đại</h3>
+              <p>Lớp học ngoại ngữ, phòng thực hành và thiết bị hỗ trợ giảng dạy giúp học viên tiếp thu tốt hơn.</p>
+            </div>
+          </div>
+          <div class="facility">
+            <img src="https://images.unsplash.com/photo-1577415124269-fc1140a69e91?auto=format&fit=crop&w=700&q=80" alt="Sân thể thao">
+            <div>
+              <h3>Khu thể thao & rèn luyện</h3>
+              <p>Hỗ trợ học viên nâng cao sức khỏe, tinh thần kỷ luật và sự bền bỉ trước khi làm việc tại nước ngoài.</p>
+            </div>
+          </div>
+          <div class="facility">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" alt="Khu văn phòng hỗ trợ">
+            <div>
+              <h3>Khu tư vấn & hành chính</h3>
+              <p>Các bộ phận hồ sơ, đào tạo, tuyển dụng và chăm sóc học viên luôn sẵn sàng hỗ trợ khi cần.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="truyen-thong">
+      <div class="container support-wrap">
+        <div>
+          <span class="eyebrow">Trung tâm hỗ trợ 24/24</span>
+          <h2>Đồng hành cùng học viên trước, trong và sau xuất cảnh</h2>
+          <p style="color: var(--muted); margin-top: 14px;">Điểm khiến người xem tin tưởng không chỉ là đơn hàng tốt, mà là cảm giác họ sẽ không bị bỏ lại một mình khi gặp khó khăn.</p>
+          <div class="support-list">
+            <div class="support-item"><span class="check">✓</span><div><b>Hỗ trợ học tập và sinh hoạt</b><span>Theo sát tiến độ học, kỷ luật, đời sống nội trú và tinh thần của học viên.</span></div></div>
+            <div class="support-item"><span class="check">✓</span><div><b>Hỗ trợ hồ sơ minh bạch</b><span>Giải thích rõ giấy tờ, chi phí, thời gian xử lý và các mốc quan trọng.</span></div></div>
+            <div class="support-item"><span class="check">✓</span><div><b>Hỗ trợ sau khi xuất cảnh</b><span>Kết nối học viên với bộ phận phụ trách khi cần tư vấn trong quá trình làm việc ở nước ngoài.</span></div></div>
+          </div>
+        </div>
+        <div class="support-image">
+          <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=1000&q=80" alt="Trung tâm hỗ trợ học viên">
+        </div>
+      </div>
+    </section>
+
+    <section id="tu-van" class="cta">
+      <div class="container cta-box">
+        <div>
+          <span class="eyebrow" style="color:#ffcf6a">Đăng ký tư vấn</span>
+          <h2>Bạn muốn biết mình phù hợp thị trường nào?</h2>
+          <p>Để lại thông tin, chuyên viên sẽ liên hệ tư vấn lộ trình học, điều kiện tham gia, chi phí dự kiến và nhóm ngành phù hợp với bạn.</p>
+        </div>
+        <form>
+          <input type="text" placeholder="Họ và tên" required>
+          <input type="tel" placeholder="Số điện thoại" required>
+          <select required>
+            <option value="">Thị trường quan tâm</option>
+            <option>Nhật Bản</option>
+            <option>Hàn Quốc</option>
+            <option>Đài Loan</option>
+            <option>Châu Âu</option>
+            <option>Chưa rõ, cần tư vấn</option>
+          </select>
+          <textarea placeholder="Năm sinh, trình độ, kinh nghiệm, mong muốn thu nhập..."></textarea>
+          <button class="btn btn-primary" type="submit">Gửi thông tin tư vấn</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><b>Global Work Academy</b><br>Đào tạo & tư vấn xuất khẩu lao động</div>
+      <div>Hotline: 0900 000 000 · Email: info@globalwork.vn</div>
+    </div>
+  </footer>
+</body>
+</html>

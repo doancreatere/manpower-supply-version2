@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Global Work Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #0b4abf;
+      --deep: #071a33;
+      --green: #00a884;
+      --orange: #ff8a00;
+      --red: #ef4444;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #122033;
+      --muted: #6b7a90;
+      --line: #e2e8f0;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--deep);
+      color: #dbe7ff;
+      padding: 26px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+      padding: 0 8px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #fff;
+      font-weight: 800;
+    }
+    .brand b { display: block; color: #fff; font-size: 17px; }
+    .brand span { font-size: 12px; color: #9fb2cc; }
+    .nav-title {
+      padding: 0 12px;
+      margin: 24px 0 10px;
+      color: #8297b7;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #cddbf0;
+    }
+    .side-link.active,
+    .side-link:hover {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+    .logout {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 22px;
+      color: #ffb4b4;
+      background: rgba(239,68,68,.12);
+    }
+
+    .main {
+      padding: 26px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .page-title h1 {
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+    .page-title p { color: var(--muted); font-size: 14px; }
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(15,23,42,.06);
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #eaf3ff;
+      color: var(--blue);
+      font-weight: 800;
+    }
+    .admin-profile b { display: block; font-size: 13px; }
+    .admin-profile span { display: block; font-size: 12px; color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 34px rgba(15,23,42,.05);
+    }
+    .card .label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card strong {
+      display: block;
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+    .trend {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #e9fbf5;
+      color: var(--green);
+    }
+    .trend.orange { background: #fff4df; color: var(--orange); }
+    .trend.red { background: #ffecec; color: var(--red); }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 180px 180px auto;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .control {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-weight: 800;
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn:hover { filter: brightness(.96); }
+
+    .table-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 14px 38px rgba(15,23,42,.05);
+    }
+    .table-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .table-head h2 { font-size: 20px; }
+    .table-head span { color: var(--muted); font-size: 13px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    th {
+      color: #526176;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      background: #f8fafc;
+    }
+    tbody tr:hover { background: #fbfdff; }
+    .lead-name b { display: block; }
+    .lead-name span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .new { background: #eaf3ff; color: var(--blue); }
+    .contacted { background: #fff4df; color: var(--orange); }
+    .done { background: #e9fbf5; color: var(--green); }
+    .cancel { background: #ffecec; color: var(--red); }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: #f1f5f9; }
+
+    .note {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: #fff7ed;
+      color: #9a4d00;
+      font-size: 14px;
+      border: 1px solid #fed7aa;
+    }
+    .note b { color: #7c2d12; }
+
+    .login-preview {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .login-box {
+      background: #fff;
+      padding: 26px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 38px rgba(15,23,42,.05);
+    }
+    .login-box h2 { margin-bottom: 8px; }
+    .login-box p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .login-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .security-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .security-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      font-size: 14px;
+    }
+    .check {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .logout { position: static; margin-top: 20px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .login-preview { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .main { padding: 18px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr; }
+      .table-card { overflow-x: auto; }
+      table { min-width: 860px; }
+      .admin-profile { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GW</div>
+        <div>
+          <b>Global Work</b>
+          <span>Admin Dashboard</span>
+        </div>
+      </div>
+
+      <div class="nav-title">Quản trị</div>
+      <a class="side-link active" href="#">📊 Tổng quan</a>
+      <a class="side-link" href="#">👥 Khách đăng ký</a>
+      <a class="side-link" href="#">🌏 Thị trường</a>
+      <a class="side-link" href="#">🎓 Chương trình đào tạo</a>
+      <a class="side-link" href="#">📝 Bài viết</a>
+
+      <div class="nav-title">Hệ thống</div>
+      <a class="side-link" href="#">🔐 Tài khoản admin</a>
+      <a class="side-link" href="#">⚙️ Cài đặt website</a>
+      <a class="side-link logout" href="#">🚪 Đăng xuất</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Quản lý khách đăng ký tư vấn</h1>
+          <p>Theo dõi lead từ form website, phân loại trạng thái và chăm sóc khách hàng.</p>
+        </div>
+        <div class="admin-profile">
+          <div class="avatar">AD</div>
+          <div>
+            <b>Admin</b>
+            <span>admin@globalwork.vn</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="cards">
+        <div class="card">
+          <div class="label">Tổng lead</div>
+          <strong>248</strong>
+          <span class="trend">+18 tuần này</span>
+        </div>
+        <div class="card">
+          <div class="label">Lead mới</div>
+          <strong>36</strong>
+          <span class="trend orange">Cần gọi lại</span>
+        </div>
+        <div class="card">
+          <div class="label">Đã tư vấn</div>
+          <strong>172</strong>
+          <span class="trend">69% tổng lead</span>
+        </div>
+        <div class="card">
+          <div class="label">Không phù hợp</div>
+          <strong>14</strong>
+          <span class="trend red">Cần rà soát</span>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <input class="control" type="search" placeholder="Tìm theo tên, số điện thoại, thị trường...">
+        <select class="control">
+          <option>Tất cả thị trường</option>
+          <option>Nhật Bản</option>
+          <option>Hàn Quốc</option>
+          <option>Đài Loan</option>
+          <option>Châu Âu</option>
+        </select>
+        <select class="control">
+          <option>Tất cả trạng thái</option>
+          <option>Mới đăng ký</option>
+          <option>Đã liên hệ</option>
+          <option>Đã chốt tư vấn</option>
+          <option>Không phù hợp</option>
+        </select>
+        <button class="btn">Xuất Excel</button>
+      </section>
+
+      <section class="table-card">
+        <div class="table-head">
+          <div>
+            <h2>Danh sách khách hàng</h2>
+            <span>Dữ liệu mẫu — khi làm thật sẽ lấy từ database.</span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Khách hàng</th>
+              <th>Số điện thoại</th>
+              <th>Thị trường</th>
+              <th>Nội dung quan tâm</th>
+              <th>Ngày gửi</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead-name"><b>Nguyễn Văn An</b><span>Nam · 24 tuổi</span></td>
+              <td>0987 654 321</td>
+              <td><span class="tag">Nhật Bản</span></td>
+              <td>Cơ khí, muốn đi trong 6 tháng</td>
+              <td>27/04/2026</td>
+              <td><span class="status new">Mới đăng ký</span></td>
+              <td><div class="actions"><button class="icon-btn">☎</button><button class="icon-btn">✎</button><button class="icon-btn">🗑</button></div></td>
+            </tr>
+            <tr>
+              <td class="lead-name"><b>Trần Thị Mai</b><span>Nữ · 28 tuổi</span></td>
+              <td>0912 345 678</td>
+              <td><span class="tag">Đài Loan</span></td>
+              <td>Hộ lý, cần tư vấn chi phí</td>
+              <td>26/04/2026</td>
+              <td><span class="status contacted">Đã liên hệ</span></td>
+              <td><div class="actions"><button class="icon-btn">☎</button><button class="icon-btn">✎</button><button class="icon-btn">🗑</button></div></td>
+            </tr>
+            <tr>
+              <td class="lead-name"><b>Lê Minh Hoàng</b><span>Nam · 31 tuổi</span></td>
+              <td>0905 222 888</td>
+              <td><span class="tag">Hàn Quốc</span></td>
+              <td>Sản xuất, hỏi chương trình EPS</td>
+              <td>25/04/2026</td>
+              <td><span class="status done">Đã chốt tư vấn</span></td>
+              <td><div class="actions"><button class="icon-btn">☎</button><button class="icon-btn">✎</button><button class="icon-btn">🗑</button></div></td>
+            </tr>
+            <tr>
+              <td class="lead-name"><b>Phạm Quốc Huy</b><span>Nam · 19 tuổi</span></td>
+              <td>0933 111 222</td>
+              <td><span class="tag">Châu Âu</span></td>
+              <td>Muốn biết điều kiện hồ sơ</td>
+              <td>24/04/2026</td>
+              <td><span class="status cancel">Không phù hợp</span></td>
+              <td><div class="actions"><button class="icon-btn">☎</button><button class="icon-btn">✎</button><button class="icon-btn">🗑</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="note">
+        <b>Lưu ý bảo mật:</b> Trang admin thật không được chỉ là file HTML tĩnh. Cần có đăng nhập, phân quyền, session/token, mã hóa mật khẩu, chống brute force và chỉ lấy dữ liệu qua API bảo mật.
+      </div>
+
+      <section class="login-preview">
+        <div class="login-box">
+          <h2>Form đăng nhập admin</h2>
+          <p>Mẫu giao diện đăng nhập. Khi làm thật cần kiểm tra tài khoản ở backend, không hard-code mật khẩu trong HTML/JS.</p>
+          <label>Email</label>
+          <input type="email" placeholder="admin@globalwork.vn">
+          <label>Mật khẩu</label>
+          <input type="password" placeholder="Nhập mật khẩu">
+          <button class="btn" style="width:100%">Đăng nhập</button>
+        </div>
+        <div class="login-box">
+          <h2>Checklist bảo mật admin</h2>
+          <p>Những phần nên có trước khi đưa website lên host thật.</p>
+          <div class="security-list">
+            <div class="security-item"><span class="check">✓</span><div><b>Mật khẩu mã hóa</b><br>Không lưu plain text, dùng hash như bcrypt/Argon2.</div></div>
+            <div class="security-item"><span class="check">✓</span><div><b>Phân quyền</b><br>Admin, nhân viên tư vấn, kế toán nên có quyền khác nhau.</div></div>
+            <div class="security-item"><span class="check">✓</span><div><b>Chống spam đăng nhập</b><br>Giới hạn số lần đăng nhập sai, có CAPTCHA nếu cần.</div></div>
+            <div class="security-item"><span class="check">✓</span><div><b>Không public dữ liệu</b><br>Danh sách khách phải lấy qua API sau khi xác thực.</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
